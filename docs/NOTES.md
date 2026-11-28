@@ -73,10 +73,11 @@ sibling repo copied Info.plist/LICENSE/release-lib but **missed `vcpkg.json`**,
 so vcpkg manifest mode never engaged. macOS cannot catch that; only the Windows
 job can. Worth checking first thing on any new FFGL repo.
 
-**Not verified:** never loaded into Resolume (so how the parameters *present* is
-untested — especially the `FF_TYPE_TEXT` Custom Set field, which the SDK supports
-and Resolume's own example uses but which nobody here has seen render); never
-built on Linux; nothing timed.
+**Not verified (as of 2026-08):** never loaded into Resolume; never built on
+Linux; nothing timed. *Since then:* the OpenFX build ships for Linux (below), and on
+2026-11-28 1.0.7 was run in Arena 7.29 on macOS (Custom Set is a working
+`ParamString`) and Arena 7.27.1 on Windows (plugin-bench gate 9 of 9, all eight
+presets recall). Its panel has still not been looked at.
 
 **The OpenFX build now ships for Linux too** (2026-08-25), because Resolve runs
 there. Built in an AlmaLinux 8 container for glibc 2.28 -- Resolve's supported

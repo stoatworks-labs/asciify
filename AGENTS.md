@@ -207,6 +207,15 @@ not for a pixel:
   `Ink_Blue`.
 - **The Arena-native presets** (below) list and recall exactly.
 
+**Verified in Resolume Arena 7.27.1 (Windows, win-lab VM, Mesa llvmpipe), 2026-11-28:**
+the plugin-bench gate passes 9 of 9 (load, register, params, truncation, render,
+controls, clean, alive) and `arena_presets.py check --port 18080` lists and
+recalls all eight presets. ☠️ The first gate run failed Glyph Edge as "no effect
+on the picture (0.07)": at the gate's 320 px frame and the default 80 columns
+every glyph is minified from its 10 px slot to 4 px, where NEAREST and LINEAR
+agree. Its expectation now holds `Columns: 0.19` (16 columns, 20 px cells),
+where Smooth visibly differs.
+
 **Assumed, or not yet done:**
 
 - **Nobody has looked at its panel in Arena.** Whether the Ink/Paper triples draw

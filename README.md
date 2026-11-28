@@ -307,6 +307,14 @@ changing anything: it has the design invariants and the traps.
   values asked for**, the plugin's Preset control included (`arena_presets.py check`),
   and a contact sheet of all eight through Arena's own output looked right.
 
+**Verified in Resolume Arena 7.27.1 on Windows (1.0.7):** on a VM with software
+rendering (Mesa llvmpipe), through the plugin-bench gate. 9 of 9 checks pass: it
+loads, all 25 controls match in name, order, type, range and default, it renders,
+every control that should move the picture does, and Arena logs no shader
+errors. Glyph Edge only shows where a glyph is drawn larger than its 10 px atlas
+slot, so it is checked at 16 columns. All eight presets list and recall exactly
+there too.
+
 **Not verified:**
 
 - **Nobody has looked at its panel in Arena.** Everything above went through Arena's
