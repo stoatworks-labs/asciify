@@ -1,0 +1,187 @@
+{
+  "SW Asciify": {
+    "kind": "effect",
+    "uid": "AS01",
+    "keep": [
+      "Mix"
+    ],
+    "presets": [
+      {
+        "name": "Green Terminal",
+        "params": {
+          "Columns": 0.624,
+          "Characters": "ASCII",
+          "Structure": 0.35,
+          "Tone": 0.5,
+          "Contrast": 0.5,
+          "Invert": false,
+          "Dither": 0.5,
+          "Tint": 0.0,
+          "Ink": 0.6,
+          "Ink_Green": 1.0,
+          "Ink_Blue": 0.7,
+          "Paper": 0.02,
+          "Paper_Green": 0.05,
+          "Paper_Blue": 0.03,
+          "Paper Opacity": 1.0,
+          "Glyph Edge": "Crisp",
+          "Preset": "Green Terminal"
+        }
+      },
+      {
+        "name": "Amber Terminal",
+        "params": {
+          "Columns": 0.624,
+          "Characters": "ASCII",
+          "Structure": 0.35,
+          "Tone": 0.5,
+          "Contrast": 0.5,
+          "Invert": false,
+          "Dither": 0.5,
+          "Tint": 0.0,
+          "Ink": 1.0,
+          "Ink_Green": 0.72,
+          "Ink_Blue": 0.2,
+          "Paper": 0.05,
+          "Paper_Green": 0.03,
+          "Paper_Blue": 0.0,
+          "Paper Opacity": 1.0,
+          "Glyph Edge": "Crisp",
+          "Preset": "Amber Terminal"
+        }
+      },
+      {
+        "name": "Typewriter",
+        "params": {
+          "Columns": 0.546,
+          "Characters": "Classic ramp",
+          "Structure": 0.3,
+          "Tone": 0.5,
+          "Contrast": 0.55,
+          "Invert": true,
+          "Dither": 0.35,
+          "Tint": 0.0,
+          "Ink": 0.1,
+          "Ink_Green": 0.09,
+          "Ink_Blue": 0.08,
+          "Paper": 0.95,
+          "Paper_Green": 0.92,
+          "Paper_Blue": 0.85,
+          "Paper Opacity": 1.0,
+          "Glyph Edge": "Crisp",
+          "Preset": "Typewriter"
+        }
+      },
+      {
+        "name": "Newsprint",
+        "params": {
+          "Columns": 0.812,
+          "Characters": "Classic ramp",
+          "Structure": 0.2,
+          "Tone": 0.5,
+          "Contrast": 0.6,
+          "Invert": true,
+          "Dither": 0.8,
+          "Tint": 0.0,
+          "Ink": 0.08,
+          "Ink_Green": 0.08,
+          "Ink_Blue": 0.08,
+          "Paper": 0.97,
+          "Paper_Green": 0.96,
+          "Paper_Blue": 0.93,
+          "Paper Opacity": 1.0,
+          "Glyph Edge": "Crisp",
+          "Preset": "Newsprint"
+        }
+      },
+      {
+        "name": "Binary Cascade",
+        "params": {
+          "Columns": 0.734,
+          "Characters": "Binary",
+          "Structure": 0.25,
+          "Tone": 0.5,
+          "Contrast": 0.55,
+          "Invert": false,
+          "Dither": 0.6,
+          "Tint": 0.0,
+          "Ink": 0.35,
+          "Ink_Green": 1.0,
+          "Ink_Blue": 0.45,
+          "Paper": 0.0,
+          "Paper_Green": 0.03,
+          "Paper_Blue": 0.01,
+          "Paper Opacity": 1.0,
+          "Glyph Edge": "Crisp",
+          "Preset": "Binary Cascade"
+        }
+      },
+      {
+        "name": "Teletext Mosaic",
+        "params": {
+          "Columns": 0.436,
+          "Characters": "Blocks",
+          "Structure": 0.3,
+          "Tone": 0.5,
+          "Contrast": 0.55,
+          "Invert": false,
+          "Dither": 0.4,
+          "Tint": 1.0,
+          "Ink": 1.0,
+          "Ink_Green": 1.0,
+          "Ink_Blue": 1.0,
+          "Paper": 0.0,
+          "Paper_Green": 0.0,
+          "Paper_Blue": 0.0,
+          "Paper Opacity": 1.0,
+          "Glyph Edge": "Crisp",
+          "Preset": "Teletext Mosaic"
+        }
+      },
+      {
+        "name": "Blueprint",
+        "params": {
+          "Columns": 0.546,
+          "Characters": "Box drawing",
+          "Structure": 0.8,
+          "Tone": 0.5,
+          "Contrast": 0.5,
+          "Invert": false,
+          "Dither": 0.3,
+          "Tint": 0.0,
+          "Ink": 0.85,
+          "Ink_Green": 0.92,
+          "Ink_Blue": 1.0,
+          "Paper": 0.05,
+          "Paper_Green": 0.15,
+          "Paper_Blue": 0.35,
+          "Paper Opacity": 1.0,
+          "Glyph Edge": "Crisp",
+          "Preset": "Blueprint"
+        }
+      },
+      {
+        "name": "Clear Paper",
+        "params": {
+          "Columns": 0.7,
+          "Characters": "Classic ramp",
+          "Structure": 0.35,
+          "Tone": 0.5,
+          "Contrast": 0.55,
+          "Invert": false,
+          "Dither": 0.4,
+          "Tint": 0.0,
+          "Ink": 1.0,
+          "Ink_Green": 1.0,
+          "Ink_Blue": 1.0,
+          "Paper": 0.0,
+          "Paper_Green": 0.0,
+          "Paper_Blue": 0.0,
+          "Paper Opacity": 0.0,
+          "Glyph Edge": "Smooth",
+          "Preset": "Custom"
+        }
+      }
+    ]
+  }
+}

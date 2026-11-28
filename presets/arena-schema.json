@@ -1,0 +1,188 @@
+{
+  "SW Asciify": {
+    "uid": "AS01",
+    "kind": "effect",
+    "harvested_from": "Arena 7.29.0",
+    "params": [
+      {
+        "name": "Opacity",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0,
+        "drywet": true
+      },
+      {
+        "name": "Columns",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6240000128746033
+      },
+      {
+        "name": "Characters",
+        "type": "choice",
+        "options": [
+          "ASCII",
+          "Letters",
+          "Digits",
+          "Symbols",
+          "Classic ramp",
+          "Binary",
+          "Blocks",
+          "Box drawing",
+          "Custom"
+        ],
+        "default": "ASCII",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0,
+          8.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Structure",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.3499999940395355
+      },
+      {
+        "name": "Tone",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Contrast",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Invert",
+        "type": "bool",
+        "default": false
+      },
+      {
+        "name": "Dither",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Tint",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Ink",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6000000238418579
+      },
+      {
+        "name": "Ink_Green",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0
+      },
+      {
+        "name": "Ink_Blue",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.699999988079071
+      },
+      {
+        "name": "Paper",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.019999999552965164
+      },
+      {
+        "name": "Paper_Green",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.05000000074505806
+      },
+      {
+        "name": "Paper_Blue",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.029999999329447746
+      },
+      {
+        "name": "Paper Opacity",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0
+      },
+      {
+        "name": "Glyph Edge",
+        "type": "choice",
+        "options": [
+          "Crisp",
+          "Smooth"
+        ],
+        "default": "Crisp",
+        "values": [
+          0.0,
+          1.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Mix",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0
+      },
+      {
+        "name": "Preset",
+        "type": "choice",
+        "options": [
+          "Custom",
+          "Green Terminal",
+          "Amber Terminal",
+          "Typewriter",
+          "Newsprint",
+          "Binary Cascade",
+          "Teletext Mosaic",
+          "Blueprint"
+        ],
+        "default": "Custom",
+        "values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0,
+          4.0,
+          5.0,
+          6.0,
+          7.0
+        ],
+        "default_value": 0.0
+      }
+    ]
+  }
+}

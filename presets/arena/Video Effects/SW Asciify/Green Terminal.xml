@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset name="Green Terminal" uniqueId="AS01" className="SW Asciify">
+  <versionInfo name="Resolume Arena" majorVersion="7" minorVersion="29" microVersion="0" revision="33052"/>
+  <RenderPass name="SW Asciify" type="DryWetEffect" uniqueTypeId="AS01" uniqueId="3515159962519" baseType="DryWetEffect">
+    <Params name="Params">
+      <ParamRange name="Opacity" T="DOUBLE" default="1" value="1">
+        <PhaseSourceStatic name="PhaseSourceStatic"/>
+      </ParamRange>
+    </Params>
+    <RenderPass name="SW Asciify" type="FFGLEffect" uniqueTypeId="AS01" uniqueId="3892817730111" baseType="Effect" dwType="Effect">
+      <Params name="Params">
+        <ParamRange name="Columns" T="DOUBLE" default="0.6240000128746033" value="0.624">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Characters" T="FLOAT" default="0" value="0" storeChoices="0"/>
+        <ParamRange name="Structure" T="DOUBLE" default="0.3499999940395355" value="0.35">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Tone" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Contrast" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <Param name="Invert" T="BOOL" default="0" value="0"/>
+        <ParamRange name="Dither" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Tint" T="DOUBLE" default="0" value="0">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Ink" T="DOUBLE" default="0.6000000238418579" value="0.6">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Ink_Green" T="DOUBLE" default="1" value="1">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Ink_Blue" T="DOUBLE" default="0.699999988079071" value="0.7">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Paper" T="DOUBLE" default="0.019999999552965164" value="0.02">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Paper_Green" T="DOUBLE" default="0.05000000074505806" value="0.05">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Paper_Blue" T="DOUBLE" default="0.029999999329447746" value="0.03">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Paper Opacity" T="DOUBLE" default="1" value="1">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Glyph Edge" T="FLOAT" default="0" value="0" storeChoices="0"/>
+        <ParamChoice name="Preset" T="FLOAT" default="0" value="1" storeChoices="0"/>
+      </Params>
+      <FFGLPlugin name="FFGLPlugin" uniqueId="AS01"/>
+    </RenderPass>
+  </RenderPass>
+</Preset>

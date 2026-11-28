@@ -201,8 +201,42 @@ two controls matter than read the whole list.
 | **Glyph Edge** | Crisp keeps the glyph's own pixels — what a character on a screen actually was. Smooth filters them, which is what you want when the cells are small enough to shimmer. |
 | **Mix** | Wet/dry. The null for the whole effect. |
 
+**Preset**
+
+At the bottom of the effect: seven named looks. Picking one sets the type and colour
+controls; Custom Set and Mix are yours and a preset leaves them alone. Touch a control
+it set and the dropdown drops back to **Custom**.
+
+| Preset | What it is |
+| --- | --- |
+| **Green Terminal** | A green phosphor terminal: ASCII, light on dark. |
+| **Amber Terminal** | The same in amber. |
+| **Typewriter** | The classic tone ramp in dark ink on cream paper, heavy characters where the picture is dark. |
+| **Newsprint** | Finer and denser, black on newsprint, more dither. |
+| **Binary Cascade** | Ones and zeros in green. |
+| **Teletext Mosaic** | Block graphics in the picture's own colours. |
+| **Blueprint** | Box drawing, pale on blueprint blue, with Structure high so lines follow edges. |
+
 Transparent parts of the clip stay transparent: an ASCII render of nothing is
 nothing, not a field of spaces on black.
+
+## Presets in Resolume's own menu
+
+Resolume's preset menu for the effect (the dropdown at the top of its panel) carries the
+same seven, plus one of its own: **Clear Paper**, white type with Paper Opacity at 0, so
+only the characters land on the layer below. The seven set the plugin's Preset control to
+match, so the two dropdowns agree; none of them touch Custom Set or Mix.
+
+There is nothing to install. The first time Arena or Avenue loads the plugin it writes
+them into `Documents/Resolume Arena/Presets/Video Effects/SW Asciify/`, before Resolume
+reads that folder, so they're there on the first launch. They're ordinary Resolume
+presets: the plugin only ever replaces one it wrote and you haven't changed, so an edited
+preset keeps your edit and a deleted one stays deleted. Delete the whole folder to get
+them all back, or set `STOATWORKS_ARENA_PRESETS=off` to stop the plugin writing anything.
+
+The preset XML is committed under `presets/arena/` and compiled into the plugin. Its
+source is `presets/arena.json`, generated from `source/Presets.h` by
+`tools/arena_presets_table.py` and built by `stoatworks-backend/resolume-presets`.
 
 ## Install
 
@@ -263,17 +297,28 @@ changing anything: it has the design invariants and the traps.
   itself as `com.stoatworks.asciify`. The **FFGL** plugin is still not built
   for Linux, because Resolume has no Linux build to load it.
 
+**Verified in Resolume Arena 7.29 on macOS (1.0.7):**
+
+- **It loads and renders.** Arena lists all 25 controls, Custom Set among them as a
+  text control, and setting Custom Set through Arena's REST API to `01` turned the
+  picture into ones and zeros. Arena's API shows Ink and Paper as three ranges each
+  (Ink, Ink_Green, Ink_Blue).
+- **All eight presets in Resolume's own menu are listed, and each recalls exactly the
+  values asked for**, the plugin's Preset control included (`arena_presets.py check`),
+  and a contact sheet of all eight through Arena's own output looked right.
+
 **Not verified:**
 
-- **It has never been loaded into Resolume.** I haven't tested anything about
-  how the parameters *present* in the host: the colour swatches, the grouping,
-  and in particular whether the Custom Set text field appears at all.
+- **Nobody has looked at its panel in Arena.** Everything above went through Arena's
+  REST API, so whether Ink and Paper draw as colour swatches and how the groups read
+  is still unseen.
 - **I haven't run the OpenFX plugin in a host, on Linux or anywhere else.** The load test renders
   no frame and drives no host, so whether the effect works in Resolve on Linux
   is still open.
-- **Nothing timed.** The cell pass compares every glyph in the alphabet against
-  every cell. It should be cheap, since it runs at one pixel per character
-  rather than per screen pixel, but that's an argument, not a measurement.
+- **Not timed on the GPU.** Through `asctest --pipe` on an M4 Max, 240 frames of
+  1080p take the same 5.2 to 5.4 s at 80 columns, at 320, and at 320 with Structure
+  at 1, so the settings don't move the cost by more than about a millisecond a
+  frame. The pipe's own I/O is most of that time, so it isn't an absolute figure.
 
 Run `tools/verify.sh` to reproduce all of the above in one go.
 

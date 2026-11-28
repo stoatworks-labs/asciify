@@ -198,15 +198,20 @@ not for a pixel:
   lopsidedness showed up as a single knife-edge cell that `--match` failed on,
   which is how it was found.
 
+**Verified in Resolume Arena 7.29 (macOS), 2026-11-28, all through its REST API:**
+
+- **It loads and renders.** Arena lists 25 controls. The `FF_TYPE_TEXT` Custom Set
+  is there as a `ParamString`, and `PUT /parameter/by-id/<id>` with `{"value":"01"}`
+  changed the rendered alphabet to ones and zeros (Characters = Custom). The
+  Ink/Paper triples show in REST as three ranges each: `Ink`, `Ink_Green`,
+  `Ink_Blue`.
+- **The Arena-native presets** (below) list and recall exactly.
+
 **Assumed, or not yet done:**
 
-- **Never loaded into Resolume.** The bundle installs to
-  `~/Documents/Resolume Arena/Extra Effects/` and is universal, but nothing here
-  has driven the host. Everything about how the parameters *present* — whether
-  the Ink/Paper triples show as colour swatches, whether the `FF_TYPE_TEXT`
-  Custom Set field appears at all, whether the groups read sensibly — is
-  untested. The text parameter is the least certain: the SDK supports it and
-  Resolume's own example uses it, but that is not the same as having seen it.
+- **Nobody has looked at its panel in Arena.** Whether the Ink/Paper triples draw
+  as colour swatches and whether the groups read sensibly is still unseen: REST
+  shows names and values, not widgets.
 - **The OpenFX plugin is built and load-tested on Linux.** The `linux-ofx` job
   builds it in an AlmaLinux 8 container with `ASCIIFY_BUILD_FFGL=OFF` -- the
   FFGL SDK has no Linux path and its `find_package(GLEW REQUIRED)` would fail
@@ -215,10 +220,13 @@ not for a pixel:
   `OfxGetPlugin`. That test earned its place immediately: it caught a missing
   `pthread_create`, which compiles, links and passes a glibc-version check
   before failing at load. The **FFGL** plugin remains macOS/Windows only.
-- **Nothing timed.** The cell pass compares every glyph in the alphabet against
-  every cell — up to 95 comparisons per cell for the ASCII set, ~123 for a full
-  custom alphabet. At 320 columns on a 4K frame that is 320×180 cells × 95, which
-  ought to be nothing on a modern GPU, but "ought to be" is not a measurement.
+- **Not timed on the GPU.** The cell pass compares every glyph in the alphabet
+  against every cell — up to 95 comparisons per cell for the ASCII set, ~123 for a
+  full custom alphabet. Through `asctest --pipe` (240 frames of 1080p from
+  `/dev/urandom`, M4 Max) the run takes 5.2–5.4 s at 80 columns, at 320, and at 320
+  with Structure 1, and the same with Mix 0: the pipe's I/O swamps the effect, so
+  the settings move the cost by under about a millisecond a frame. An absolute GPU
+  time still needs a timer query.
 - **The `Glyph Edge` control is judged by eye.** Crisp aliases at small cell
   sizes and Smooth blurs at large ones; where the crossover sits has not been
   measured, and it is left as an explicit choice rather than being guessed from
@@ -340,6 +348,27 @@ operator, and Mix is the wet/dry — neither is part of any look.
 Verified by rendering a preset and its hand-set equivalent through the offline
 harness and `ofxprobe --edit` (which delivers the set as a real user edit,
 with `kOfxActionInstanceChanged`) and comparing byte-for-byte.
+
+### Arena-native presets (1.0.7)
+
+The same table also reaches **Resolume's own preset menu**, written by the plugin
+itself the first time Arena or Avenue loads it. The machinery is the fleet kit in
+`stoatworks-backend/resolume-presets/` (its README is the reference):
+
+- `source/ArenaPresets.{h,cpp}` and `cmake/ArenaPresets.cmake` are **vendored**.
+  Fix them in the backend and re-run its `sync.sh <worktree>`.
+- `presets/arena.json` is **generated from `source/Presets.h`** by
+  `tools/arena_presets_table.py`: each row also sets the plugin's own Preset choice
+  to its name, so the two dropdowns agree. Arena-only looks live in
+  `presets/arena-extra.json` (**Clear Paper**: white type, Paper Opacity 0, Preset
+  Custom). `keep` is Mix; Custom Set is a string, which Arena presets here never
+  carry. `presets/arena-schema.json` is harvested from Arena; `presets/arena/**.xml`
+  is built and **committed**, and CMake compiles it into `asciify_core`.
+- **Change a row in `Presets.h` and regenerate**: `tools/arena_presets_table.py`,
+  then `arena_presets.py build <worktree>`. `tools/verify.sh` fails when
+  `arena.json` is stale against the table.
+- The table parser strips the `/*Ink*/`-style labels before reading numbers,
+  because Ink and Paper carry three values after one label.
 
 ## Notes
 

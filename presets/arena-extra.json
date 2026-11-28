@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Clear Paper",
+    "params": {
+      "Columns": 0.7,
+      "Characters": "Classic ramp",
+      "Structure": 0.35,
+      "Tone": 0.5,
+      "Contrast": 0.55,
+      "Invert": false,
+      "Dither": 0.4,
+      "Tint": 0.0,
+      "Ink": 1.0,
+      "Ink_Green": 1.0,
+      "Ink_Blue": 1.0,
+      "Paper": 0.0,
+      "Paper_Green": 0.0,
+      "Paper_Blue": 0.0,
+      "Paper Opacity": 0.0,
+      "Glyph Edge": "Smooth",
+      "Preset": "Custom"
+    }
+  }
+]

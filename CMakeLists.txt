@@ -86,12 +86,19 @@ add_library(asciify_core OBJECT
     source/Shaders.cpp
     source/Asciify.h
     source/Asciify.cpp
+    source/ArenaPresets.h
+    source/ArenaPresets.cpp
 )
 
 target_include_directories(asciify_core PUBLIC source)
 target_link_libraries(asciify_core PUBLIC ffgl::sdk)
 target_compile_definitions(asciify_core PUBLIC ASCIIFY_VERSION="${PROJECT_VERSION}")
 set_target_properties(asciify_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+# Arena-native presets: presets/arena/ is compiled in, and the plugin writes it
+# into Resolume's Presets folder on first load. See source/ArenaPresets.h.
+include(cmake/ArenaPresets.cmake)
+arena_presets_embed(asciify_core "${CMAKE_CURRENT_SOURCE_DIR}/presets/arena" AS01)
 
 # On Windows/Linux the SDK headers we include pull in <GL/glew.h>. The SDK links
 # GLEW privately, so consumers need it too for the include path (and for the

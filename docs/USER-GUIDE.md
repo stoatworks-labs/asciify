@@ -21,9 +21,11 @@ as a smudge of mid-grey punctuation.
 > 43 runs of 960 cells across every character set, with zero disagreements. Both the macOS
 > universal bundle and the Windows x64 DLL build in CI.
 >
-> Still open: it's **never been loaded into Resolume**. I haven't tested anything about how the
-> controls *present* in the host, in particular whether the **Custom Set** text field appears at
-> all. Performance has never been measured. Try it on a spare layer before you put it in a show.
+> It **loads and renders in Resolume Arena 7.29** on macOS, the **Custom Set** text field
+> included, and its presets recall exactly there. That was all checked through Arena's REST API:
+> nobody has looked at its panel yet, so whether Ink and Paper draw as colour swatches is still
+> open. Performance hasn't been measured on the GPU. Try it on a spare layer before you put it in
+> a show.
 >
 > This codebase was created with AI assistance, directed and reviewed by a human author.
 
@@ -157,6 +159,39 @@ badly, especially on moving footage.
 
 ---
 
+## Presets
+
+The **Preset** control at the bottom of the effect has seven looks, each a thing that once
+typeset pictures:
+
+| Preset | What it is |
+| --- | --- |
+| **Green Terminal** | A green phosphor terminal: ASCII, light on dark. |
+| **Amber Terminal** | The same in amber. |
+| **Typewriter** | The classic tone ramp in dark ink on cream paper, heavy characters where the picture is dark. |
+| **Newsprint** | Finer and denser, black on newsprint, more dither. |
+| **Binary Cascade** | Ones and zeros in green. |
+| **Teletext Mosaic** | Block graphics in the picture's own colours. |
+| **Blueprint** | Box drawing, pale on blueprint blue, with Structure high so lines follow edges. |
+
+A preset sets the type and colour controls. **Custom Set and Mix are yours**: a preset never
+overwrites text you typed, and how much effect you want isn't part of any look. Touch a control a
+preset set and the dropdown drops back to **Custom**.
+
+**Resolume's own preset menu** for the effect (the dropdown at the top of its panel) has the same
+seven and one more, **Clear Paper**: white type with Paper Opacity at 0, so only the characters
+composite and the layer below shows through every gap. Asciify writes them into
+`Documents/Resolume Arena/Presets/Video Effects/SW Asciify/` (or the Avenue equivalent) the first
+time Resolume loads it, before Resolume reads that folder, so they're there on the first launch
+with nothing to install.
+
+They're ordinary Resolume presets. Asciify only ever replaces one it wrote and you haven't
+touched: edit one and your version stays, delete one and it stays gone. Delete the whole
+`SW Asciify` folder to get them all back. To stop Asciify writing anything there, set the
+environment variable `STOATWORKS_ARENA_PRESETS=off`.
+
+---
+
 ## Audio reactivity
 
 Resolume can drive any slider here from its own audio analysis: the dropdown beside a
@@ -190,10 +225,13 @@ Invert is fighting the material.
 
 **It looks washed out.** Try the **Blocks** set, which is the only one that reaches solid.
 
-**The Custom Set field isn't there.** It's an `FF_TYPE_TEXT` parameter, which the FFGL SDK
-supports and Resolume's own example plugin uses, but nobody has seen it render in Arena yet. If
-it's missing, the other eight alphabets all work as normal; please open an issue and say which
-version of Resolume you're on.
+**The Custom Set field isn't there.** It's an `FF_TYPE_TEXT` parameter. Arena 7.29 lists it and
+takes a new alphabet through it, so it should be in the panel; it only does anything when
+**Characters** is set to **Custom**. If it's missing in your Resolume, the other eight alphabets
+all work as normal; please open an issue and say which version you're on.
+
+**No presets in Resolume's preset menu.** Resolume reads that folder at startup: restart it once
+after installing. Check `STOATWORKS_ARENA_PRESETS` isn't set to `off`.
 
 **It shimmers when the footage moves.** Set Glyph Edge to Smooth, or use fewer columns.
 
