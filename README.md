@@ -108,16 +108,16 @@ harness in this repo.
 
 ## Download
 
-**[v1.0.6](https://github.com/stoatworks-labs/asciify/releases/tag/v1.0.6)** — prebuilt for macOS, Windows and Linux. Pick your platform:
+**[v1.0.7](https://github.com/stoatworks-labs/asciify/releases/tag/v1.0.7)** — prebuilt for macOS, Windows and Linux. Pick your platform:
 
 <details>
 <summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
 
 | Build | Download | Size |
 | --- | --- | --- |
-| Universal (Apple Silicon + Intel) · .dmg disk image | [`asciify-1.0.6-macos-universal.dmg`](https://github.com/stoatworks-labs/asciify/releases/download/v1.0.6/asciify-1.0.6-macos-universal.dmg) | 231 KB |
-| Universal (Apple Silicon + Intel) · .zip archive | [`asciify-macos-universal.zip`](https://github.com/stoatworks-labs/asciify/releases/latest/download/asciify-macos-universal.zip) | 191 KB |
-| Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`asciify-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/asciify/releases/latest/download/asciify-ofx-macos-universal.zip) | 258 KB |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`asciify-1.0.7-macos-universal.dmg`](https://github.com/stoatworks-labs/asciify/releases/download/v1.0.7/asciify-1.0.7-macos-universal.dmg) | 271 KB |
+| Universal (Apple Silicon + Intel) · .zip archive | [`asciify-macos-universal.zip`](https://github.com/stoatworks-labs/asciify/releases/latest/download/asciify-macos-universal.zip) | 225 KB |
+| Universal (Apple Silicon + Intel) · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`asciify-ofx-macos-universal.zip`](https://github.com/stoatworks-labs/asciify/releases/latest/download/asciify-ofx-macos-universal.zip) | 248 KB |
 
 </details>
 
@@ -126,8 +126,8 @@ harness in this repo.
 
 | Build | Download | Size |
 | --- | --- | --- |
-| x64 · .exe installer | [`asciify-1.0.6-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/asciify/releases/download/v1.0.6/asciify-1.0.6-windows-x86_64-setup.exe) | 225 KB |
-| x64 · .zip archive | [`asciify-windows-x86_64.zip`](https://github.com/stoatworks-labs/asciify/releases/latest/download/asciify-windows-x86_64.zip) | 118 KB |
+| x64 · .exe installer | [`asciify-1.0.7-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/asciify/releases/download/v1.0.7/asciify-1.0.7-windows-x86_64-setup.exe) | 268 KB |
+| x64 · .zip archive | [`asciify-windows-x86_64.zip`](https://github.com/stoatworks-labs/asciify/releases/latest/download/asciify-windows-x86_64.zip) | 144 KB |
 | x64 · .zip archive (OpenFX — Resolve, Vegas, Nuke) | [`asciify-ofx-windows-x86_64.zip`](https://github.com/stoatworks-labs/asciify/releases/latest/download/asciify-ofx-windows-x86_64.zip) | 78 KB |
 
 </details>
