@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # VENDORED FROM stoatworks-backend/resolume-presets/cmake. Edit the master.
 #
 # arena_presets_embed(<target> <presets-dir> <ledger-key>)

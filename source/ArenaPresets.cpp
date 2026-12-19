@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // VENDORED FROM stoatworks-backend/resolume-presets/cpp. Edit the master.
 #include "ArenaPresets.h"
 
@@ -336,15 +337,17 @@ void install( const char* ledgerKey, const File* files, std::size_t count, LogFn
 		{
 			if( count == 0 )
 				return;
+			// The host first: outside Resolume nothing is installed and nothing is
+			// logged, opted out or not, so a harness's constructor stays silent.
+			const std::string edition = hostEdition();
+			if( edition.empty() )
+				return;//not Resolume: nothing of ours belongs in this host's folders
 			if( lower( env( "STOATWORKS_ARENA_PRESETS" ) ) == "off" )
 			{
 				if( log )
 					log( "arena presets: STOATWORKS_ARENA_PRESETS=off, not installing" );
 				return;
 			}
-			const std::string edition = hostEdition();
-			if( edition.empty() )
-				return;//not Resolume: nothing of ours belongs in this host's folders
 
 			const fs::path docs   = documentsFolder();
 			const fs::path ledger = ledgerFolder();

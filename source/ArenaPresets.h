@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 #pragma once
 
 /**
@@ -27,7 +28,7 @@
       set is installed it costs one small file read per process.
     - Every failure is logged and swallowed. Presets are a convenience; a
       plugin that fails to load because a Documents folder is read-only would
-      be a far worse bug than a missing preset.
+      be a much worse bug than a missing preset.
 */
 
 #include <cstddef>
