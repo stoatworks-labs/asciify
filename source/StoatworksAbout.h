@@ -20,7 +20,7 @@ namespace stoatworks::about
     inline constexpr auto guide = "https://stoatworks-labs.com/software/asciify/guide/";
     inline constexpr auto page = "https://stoatworks-labs.com/software/asciify/";
     inline constexpr auto repo = "https://github.com/stoatworks-labs/asciify";
-    inline constexpr auto versionFallback = "v1.0.7";
+    inline constexpr auto versionFallback = "v1.0.8";
 
     inline constexpr auto org = "Stoatworks Labs";
     inline constexpr auto home = "https://stoatworks-labs.com";
